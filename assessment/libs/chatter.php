@@ -9,6 +9,9 @@ require(__DIR__."/../../filter/math/ASCIIMath2TeX.php");
 function asciimath2tex($AMstring) {
   $AMT = new AMtoTeX;
 	$tex = $AMT->convert($AMstring); //convert ASCIIMath string to TeX
+  /* Damit Open WebUI {{xy123}} nicht als Prompt-Parameter interpretiert: */
+  /* Ersetze in $tex {{xy123}} durch {xy123} wenn xy123 eine Folge von Zahlen und Buchstaben ist. */
+  $tex=preg_replace('/\{\{([a-zA-Z0-9]+)\}\}/', '{$1}', $tex);
     return "$ $tex $";
 }
 
